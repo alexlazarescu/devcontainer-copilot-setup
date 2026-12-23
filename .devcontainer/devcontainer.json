@@ -1,0 +1,21 @@
+{
+  "name": "Copilot CLI workspace",
+  "build": {
+    "dockerfile": "Dockerfile.copilot"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/copilot-cli:1": {}
+  },
+  "init": true,
+  "runArgs": [
+    "--secret", "copilot-github-token,type=env,target=COPILOT_GITHUB_TOKEN",
+    "--secret", "copilot-github-token,type=env,target=GH_TOKEN"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "mounts": [
+    "source=${localEnv:HOME}/.copilot,target=/home/ubuntu/.copilot,type=bind"
+  ]
+}
